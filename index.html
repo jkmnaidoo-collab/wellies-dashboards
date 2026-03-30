@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wellies - Operations Dashboard Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --green-dark: #1a3d2b; --green-mid: #2d6a4f; --green-light: #52b788; --green-pale: #d8f3dc; --gold-light: #fde8d0; --white: #ffffff; --off-white: #f8faf9; --text-dark: #1b2d23; --text-mid: #4a6358; --text-light: #8aaa97; --border: #d0e8db; }
+    body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--text-dark); min-height: 100vh; }
+    header { background: linear-gradient(135deg, #1a3d2b 0%, #2d6a4f 100%); padding: 0 40px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+    .logo-block { display: flex; align-items: center; gap: 16px; }
+    .logo-icon { width: 52px; height: 52px; background: #52b788; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+    .logo-text h1 { font-size: 22px; font-weight: 800; color: #fff; }
+    .logo-text p { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 2px; text-transform: uppercase; }
+    .header-badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.85); padding: 6px 16px; border-radius: 999px; font-size: 12px; }
+    .hero { background: #d8f3dc; border-bottom: 1px solid #d0e8db; padding: 18px 40px; text-align: center; }
+    .hero p { font-size: 13px; color: #4a6358; max-width: 700px; margin: 0 auto; }
+    .hero strong { color: #1a3d2b; }
+    main { max-width: 1100px; margin: 0 auto; padding: 48px 40px 80px; }
+    .section-label { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+    .section-label .pill { background: #1a3d2b; color: #fff; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+    .section-label .line { flex: 1; height: 1px; background: #d0e8db; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-bottom: 56px; }
+    .card { background: #fff; border: 1px solid #d0e8db; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 24px rgba(26,61,43,0.10); transition: box-shadow 0.25s, transform 0.25s; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .card:hover { box-shadow: 0 8px 40px rgba(26,61,43,0.18); transform: translateY(-4px); }
+    .card-top { padding: 28px 28px 0; display: flex; align-items: flex-start; justify-content: space-between; }
+    .card-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+    .card-icon.teal { background: #d0f0e8; } .card-icon.amber { background: #fde8d0; } .card-icon.blue { background: #dbeafe; } .card-icon.purple { background: #ede9fe; }
+    .card-status { font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .card-status.live { background: #d1fae5; color: #065f46; } .card-status.soon { background: #fef9c3; color: #854d0e; } .card-status.draft { background: #f1f5f9; color: #64748b; }
+    .card-body { padding: 20px 28px 28px; flex: 1; }
+    .card-body h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .card-body p { font-size: 13px; color: #4a6358; line-height: 1.6; }
+    .card-footer { border-top: 1px solid #d0e8db; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; background: #f8faf9; }
+    .card-footer span { font-size: 12px; color: #8aaa97; }
+    .card-footer .open-btn { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #2d6a4f; background: none; border: none; cursor: pointer; padding: 0; text-decoration: none; }
+    .card.muted { opacity: 0.6; pointer-events: none; }
+    .stats-strip { background: #1a3d2b; border-radius: 18px; padding: 28px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; color: #fff; margin-bottom: 56px; }
+    .stat { text-align: center; }
+    .stat .value { font-size: 28px; font-weight: 800; color: #52b788; display: block; }
+    .stat .label { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 6px; text-transform: uppercase; }
+    footer { border-top: 1px solid #d0e8db; text-align: center; padding: 28px 40px; font-size: 12px; color: #8aaa97; }
+    footer strong { color: #4a6358; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-icon">&#128167;</div>
+      <div class="logo-text"><h1>Wellies</h1><p>Operations Dashboard Hub</p></div>
+    </div>
+    <div class="header-badge">IBS &middot; Intelligent Business Solutions</div>
+  </div>
+</header>
+<div class="hero"><p>Real-time performance tracking for <strong>Wellies Retail</strong> and <strong>Signature Coffee</strong> revenue streams. Managed by <strong>Intelligent Business Solutions</strong> &middot; FY April 2026 &ndash; March 2027.</p></div>
+<main>
+  <div class="stats-strip">
+    <div class="stat"><span class="value">R30,000</span><span class="label">Retail Monthly Target</span></div>
+    <div class="stat"><span class="value">R60,000</span><span class="label">Total Monthly Fixed Costs</span></div>
+    <div class="stat"><span class="value">20,313 L</span><span class="label">Monthly Break-Even Volume</span></div>
+    <div class="stat"><span class="value">677 L</span><span class="label">Required Daily Run Rate</span></div>
+    <div class="stat"><span class="value">R1/L</span><span class="label">Retail Water Price</span></div>
+  </div>
+  <div class="section-label"><div class="pill">Live</div><div class="line"></div></div>
+  <div class="dashboard-grid">
+    <a class="card" href="Wellies_Signature_KWi_Dashboard.html" target="_blank">
+      <div class="card-top"><div class="card-icon teal">&#127962;</div><span class="card-status live">Live</span></div>
+      <div class="card-body"><h3>KWi Rent Coverage Tracker</h3><p>Track daily water litre sales against KWi rent obligations for Marvelous (R5,500) and Wellies Retail (R6,500). Includes break-even progress and daily run rate.</p></div>
+      <div class="card-footer"><span>Signature Coffee x Wellies Retail</span><a class="open-btn" href="Wellies_Signature_KWi_Dashboard.html" target="_blank">Open &#8599;</a></div>
+    </a>
+    <div class="card muted"><div class="card-top"><div class="card-icon amber">&#128230;</div><span class="card-status soon">Coming Soon</span></div><div class="card-body"><h3>Wellies Outbound Performance</h3><p>Sales tracker for the Outbound stream, managed with Knockout Marketing.</p></div><div class="card-footer"><span>Wellies x Knockout Marketing</span><span>In Development</span></div></div>
+    <div class="card muted"><div class="card-top"><div class="card-icon blue">&#128202;</div><span class="card-status soon">Coming Soon</span></div><div class="card-body"><h3>IBS Revenue Centre Dashboard</h3><p>Group-level view across all 5 IBS revenue centres for FY 2026/27.</p></div><div class="card-footer"><span>All 5 Revenue Centres</span><span>In Development</span></div></div>
+    <div class="card muted"><div class="card-top"><div class="card-icon purple">&#128176;</div><span class="card-status soon">Coming Soon</span></div><div class="card-body"><h3>Monthly Commission Summary</h3><p>Full-year Wellies x Signature Coffee commission breakdown, Apr 2026 - Mar 2027.</p></div><div class="card-footer"><span>Apr 2026 - Mar 2027</span><span>In Development</span></div></div>
+  </div>
+  <div class="section-label"><div class="pill">Resources</div><div class="line"></div></div>
+  <div class="dashboard-grid">
+    <div class="card muted"><div class="card-top"><div class="card-icon teal">&#128203;</div><span class="card-status draft">Smartsheet</span></div><div class="card-body"><h3>Budget Setup FY 2026/27</h3><p>Monthly budget targets and fixed costs for all IBS revenue centres.</p></div><div class="card-footer"><span>IBS PMO</span><span>Smartsheet</span></div></div>
+    <div class="card muted"><div class="card-top"><div class="card-icon amber">&#128167;</div><span class="card-status draft">Smartsheet</span></div><div class="card-body"><h3>Daily Water Sales Log</h3><p>Meter readings, Yoco deposits, and daily invoice tracking.</p></div><div class="card-footer"><span>Wellies Workspace</span><span>Smartsheet</span></div></div>
+  </div>
+</main>
+<footer><strong>Wellies Operations Hub</strong> &middot; Intelligent Business Solutions &middot; FY April 2026 - March 2027 &middot; Built with Claude AI</footer>
+</body>
+</html>
